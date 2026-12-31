@@ -1,0 +1,60 @@
+#stage {
+  --ink: oklch(from var(--background) clamp(0, (0.62 - l) * 1000, 1) 0 0);
+  background: radial-gradient(120% 60% at 50% 100%, color-mix(in oklab, var(--accent) 13%, var(--background)), var(--background) 70%);
+}
+
+.year {
+  position: absolute;
+  top: calc(var(--safe-top) + 12px);
+  bottom: calc(var(--safe-bottom) + 16px);
+  left: 44px;
+  right: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.dots {
+  display: block;
+  overflow: visible;
+}
+
+.dot {
+  fill: rgb(from var(--ink) r g b / 0.13);
+}
+
+.dot.past {
+  fill: rgb(from var(--ink) r g b / 0.86);
+}
+
+.dot.past.even {
+  fill: rgb(from var(--ink) r g b / 0.6);
+}
+
+.dot.today {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgb(from var(--ink) r g b / 0.6);
+}
+
+.caption strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+[data-variant="home"] .year {
+  opacity: 0.22;
+}
+
+[data-variant="home"] .caption {
+  visibility: hidden;
+}
