@@ -1,0 +1,62 @@
+{
+  "name": "undersky",
+  "version": "0.1.0",
+  "description": "iPhone wallpapers that redraw themselves from your own data",
+  "license": "MIT",
+  "author": "Cristóbal Tormo",
+  "homepage": "https://github.com/cristobaltormo/undersky",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cristobaltormo/undersky.git"
+  },
+  "bugs": "https://github.com/cristobaltormo/undersky/issues",
+  "keywords": [
+    "iphone",
+    "ios",
+    "wallpaper",
+    "homelab",
+    "proxmox",
+    "calendar",
+    "shortcuts",
+    "web-push",
+    "self-hosted"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "bin": {
+    "undersky": "dist/src/cli.js",
+    "undersky-edge": "dist/src/edge-cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test --test-concurrency=2 dist/test/*.test.js",
+    "start": "node dist/src/cli.js serve",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "ical.js": "^2.2.1",
+    "playwright": "^1.66.1",
+    "rrule": "^2.8.1",
+    "sharp": "^0.35.6",
+    "web-push": "^4.0.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/web-push": "^3.6.4",
+    "typescript": "^7.1.2"
+  },
+  "files": [
+    "dist/src",
+    "app",
+    "scenes",
+    "runner",
+    "config.example.yaml",
+    "examples",
+    "README.es.md"
+  ]
+}
