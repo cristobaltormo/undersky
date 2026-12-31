@@ -1,0 +1,17 @@
+{
+  "title": "Calendar",
+  "description": "This month and what comes next",
+  "clock": "hour",
+  "duration": 2.4,
+  "params": {
+    "accent": { "type": "color", "default": "#7cc4ff", "description": "Color of today" },
+    "background": { "type": "color", "default": "#0a1020", "description": "Background color" },
+    "weekStart": { "type": "choice", "choices": ["monday", "sunday", "saturday"], "default": "monday", "description": "First day of the week" }
+  },
+  "data": {
+    "events": {
+      "description": "List of { title, start, end?, color? }; start and end are \"2027-01-31\" or full dates with time zone; the end is not included",
+      "pick": ["title", "start", "end", "color"]
+    }
+  }
+}
