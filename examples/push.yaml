@@ -1,0 +1,11 @@
+device: iphone-17
+timeZone: Europe/Madrid
+
+notify:
+  url: https://ntfy.example/${NTFY_TOPIC}
+  body: "{name}"
+  pause: 5m
+
+wallpapers:
+  year:
+    scene: progress

@@ -1,0 +1,12 @@
+device: iphone-17
+locale: en-US
+timeZone: Europe/Madrid
+
+wallpapers:
+  calendar:
+    scene: calendar
+    watch: 30m
+    data:
+      events:
+        url: ${CALENDAR_URL}
+        as: ics
