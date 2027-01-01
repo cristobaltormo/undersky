@@ -1,0 +1,19 @@
+services:
+  edge:
+    build:
+      context: ..
+      target: edge
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    command: ["serve", "--state", "/state", "--host", "0.0.0.0", "--contact", "${EDGE_CONTACT:?set it to an https: or mailto: address of yours}"]
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - state:/state
+
+volumes:
+  state:

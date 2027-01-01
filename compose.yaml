@@ -1,0 +1,21 @@
+services:
+  undersky:
+    build:
+      context: .
+      target: engine
+    restart: unless-stopped
+    init: true
+    shm_size: 512m
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=deploy/chromium-seccomp.json
+    env_file: .env
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+      - ./data:/config/data:ro
+      - output:/config/output
+
+volumes:
+  output:
