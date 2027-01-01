@@ -1,4 +1,4 @@
-FROM node:24-trixie-slim AS build
+FROM node:26-trixie-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
 RUN npm ci --no-audit --no-fund
@@ -8,7 +8,7 @@ RUN npx tsc \
  && mkdir /edge \
  && node deploy/edge-modules.mjs | xargs -I{} cp -r --parents {} /edge
 
-FROM node:24-trixie-slim AS edge
+FROM node:26-trixie-slim AS edge
 WORKDIR /app
 COPY --from=build /edge ./
 COPY --from=build /app/dist ./dist
@@ -21,7 +21,7 @@ EXPOSE 8788
 ENTRYPOINT ["node", "--max-old-space-size=96", "dist/src/edge-cli.js"]
 CMD ["serve", "--state", "/state", "--host", "0.0.0.0"]
 
-FROM node:24-trixie-slim AS engine
+FROM node:26-trixie-slim AS engine
 ENV PLAYWRIGHT_BROWSERS_PATH=/browsers
 WORKDIR /app
 COPY package.json package-lock.json ./
