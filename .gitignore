@@ -1,0 +1,10 @@
+node_modules/
+dist/
+output/
+data/
+edge-state/
+config.yaml
+.env
+*.log
+*.shortcut
+*.tgz

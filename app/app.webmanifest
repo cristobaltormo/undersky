@@ -1,0 +1,11 @@
+{
+  "name": "Undersky",
+  "short_name": "Undersky",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [{ "src": "icon", "sizes": "512x512", "type": "image/png" }]
+}

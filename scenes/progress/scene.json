@@ -1,0 +1,10 @@
+{
+  "title": "Year in dots",
+  "description": "One dot for every day of the year, with today lit",
+  "clock": "day",
+  "duration": 2.6,
+  "params": {
+    "accent": { "type": "color", "default": "#ff9d5c", "description": "Color of today" },
+    "background": { "type": "color", "default": "#0b0d12", "description": "Background color" }
+  }
+}

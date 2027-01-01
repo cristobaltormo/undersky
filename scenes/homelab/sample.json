@@ -1,0 +1,202 @@
+{
+ "data": {
+  "machines": [
+   {
+    "id": "server",
+    "kind": "host",
+    "status": "on",
+    "memory": 32,
+    "load": 0.1
+   },
+   {
+    "id": "ct-1",
+    "kind": "container",
+    "status": "on",
+    "memory": 8,
+    "load": 0.05
+   },
+   {
+    "id": "ct-2",
+    "kind": "container",
+    "status": "on",
+    "memory": 6,
+    "load": 0.3
+   },
+   {
+    "id": "ct-3",
+    "kind": "container",
+    "status": "on",
+    "memory": 4,
+    "load": 0.6
+   },
+   {
+    "id": "ct-4",
+    "kind": "container",
+    "status": "busy",
+    "memory": 4,
+    "load": 0.9
+   },
+   {
+    "id": "ct-5",
+    "kind": "container",
+    "status": "on",
+    "memory": 2,
+    "load": 0.05
+   },
+   {
+    "id": "ct-6",
+    "kind": "container",
+    "status": "off",
+    "memory": 6,
+    "load": 0.3
+   },
+   {
+    "id": "ct-7",
+    "kind": "container",
+    "status": "on",
+    "memory": 2,
+    "load": 0.6
+   },
+   {
+    "id": "ct-8",
+    "kind": "container",
+    "status": "disk",
+    "memory": 1,
+    "load": 0.9
+   },
+   {
+    "id": "ct-9",
+    "kind": "container",
+    "status": "on",
+    "memory": 1,
+    "load": 0.05
+   },
+   {
+    "id": "ct-10",
+    "kind": "container",
+    "status": "on",
+    "memory": 1,
+    "load": 0.3
+   },
+   {
+    "id": "ct-11",
+    "kind": "container",
+    "status": "on",
+    "memory": 0.5,
+    "load": 0.6
+   },
+   {
+    "id": "ct-12",
+    "kind": "container",
+    "status": "failing",
+    "memory": 1,
+    "load": 0.9
+   },
+   {
+    "id": "ct-13",
+    "kind": "container",
+    "status": "on",
+    "memory": 0.5,
+    "load": 0.05
+   },
+   {
+    "id": "ct-14",
+    "kind": "container",
+    "status": "off",
+    "memory": 1,
+    "load": 0.3
+   },
+   {
+    "id": "ct-15",
+    "kind": "container",
+    "status": "on",
+    "memory": 0.5,
+    "load": 0.6
+   },
+   {
+    "id": "ct-16",
+    "kind": "container",
+    "status": "on",
+    "memory": 0.5,
+    "load": 0.9
+   },
+   {
+    "id": "ct-17",
+    "kind": "container",
+    "status": "down",
+    "memory": 2,
+    "load": 0.05
+   },
+   {
+    "id": "ct-18",
+    "kind": "container",
+    "status": "on",
+    "memory": 1,
+    "load": 0.3
+   },
+   {
+    "id": "ct-19",
+    "kind": "container",
+    "status": "on",
+    "memory": 1,
+    "load": 0.6
+   },
+   {
+    "id": "ct-20",
+    "kind": "container",
+    "status": "on",
+    "memory": 3,
+    "load": 0.9
+   },
+   {
+    "id": "vm-1",
+    "kind": "vm",
+    "status": "on",
+    "memory": 8,
+    "load": 0.3
+   },
+   {
+    "id": "vm-2",
+    "kind": "vm",
+    "status": "off",
+    "memory": 6,
+    "load": 0
+   },
+   {
+    "id": "vm-3",
+    "kind": "vm",
+    "status": "on",
+    "memory": 12,
+    "load": 0.3
+   },
+   {
+    "id": "station",
+    "kind": "station",
+    "status": "on",
+    "memory": 128,
+    "load": 0.5
+   },
+   {
+    "id": "vps-1",
+    "kind": "remote",
+    "status": "on",
+    "memory": 4,
+    "load": 0.1
+   },
+   {
+    "id": "vps-2",
+    "kind": "remote",
+    "status": "on",
+    "memory": 4,
+    "load": 0.1
+   },
+   {
+    "id": "vps-3",
+    "kind": "remote",
+    "status": "on",
+    "memory": 4,
+    "load": 0.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+[Unit]
+Description=Undersky, keeps the pictures and tells the phone
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=undersky
+WorkingDirectory=/opt/undersky
+StateDirectory=undersky
+StateDirectoryMode=0700
+ExecStart=/usr/bin/node --max-old-space-size=96 dist/src/edge-cli.js serve --state /var/lib/undersky --port 8788 --contact https://your-site.example
+Restart=always
+RestartSec=5
+MemoryMax=200M
+MemorySwapMax=0
+CPUWeight=50
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

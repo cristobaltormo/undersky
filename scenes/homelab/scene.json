@@ -1,0 +1,62 @@
+{
+  "title": "Homelab",
+  "description": "Your server is a sun and every machine moves around it, with its state at a glance",
+  "clock": "none",
+  "duration": 2.6,
+  "params": {
+    "on": {
+      "type": "color",
+      "default": "#9fdfff",
+      "description": "Working"
+    },
+    "disk": {
+      "type": "color",
+      "default": "#ffb52e",
+      "description": "The disk is almost full"
+    },
+    "busy": {
+      "type": "color",
+      "default": "#b07cff",
+      "description": "Processor or memory at the limit"
+    },
+    "failing": {
+      "type": "color",
+      "default": "#ff4436",
+      "description": "Failing, or stopped when it should be on"
+    },
+    "off": {
+      "type": "color",
+      "default": "#8fa9bd",
+      "description": "Off on purpose, or unknown"
+    },
+    "hide": {
+      "type": "list",
+      "default": [],
+      "description": "Ids of machines to leave out"
+    }
+  },
+  "data": {
+    "machines": {
+      "description": "Answer of Proxmox /cluster/resources, or a list of { id, kind, status, memory (GB), load (0-1) }",
+      "required": true,
+      "pick": [
+        "data",
+        "id",
+        "vmid",
+        "type",
+        "kind",
+        "template",
+        "status",
+        "maxmem",
+        "cpu",
+        "memory",
+        "load"
+      ],
+      "quiet": [
+        "cpu",
+        "load"
+      ]
+    }
+  },
+  "offline": true
+}

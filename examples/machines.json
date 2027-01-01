@@ -1,0 +1,6 @@
+[
+  { "id": "server", "kind": "host", "status": "on" },
+  { "id": "web", "kind": "container", "status": "on", "memory": 2, "load": 0.1 },
+  { "id": "nas", "kind": "vm", "status": "on", "memory": 8, "load": 0.4 },
+  { "id": "backup", "kind": "remote", "status": "down" }
+]

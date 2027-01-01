@@ -1,0 +1,11 @@
+{
+  "now": "2026-10-14T10:00:00Z",
+  "data": {
+    "events": [
+      { "title": "Dentist", "start": "2026-10-14T16:30:00Z", "end": "2026-10-14T17:15:00Z" },
+      { "title": "Dinner with Ana", "start": "2026-10-16T19:00:00Z", "color": "#ffb86b" },
+      { "title": "Trip to Lisbon", "start": "2026-10-22", "end": "2026-10-26", "color": "#8be0a4" },
+      { "title": "Rent", "start": "2026-10-30" }
+    ]
+  }
+}

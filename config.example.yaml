@@ -1,0 +1,28 @@
+device: iphone-17
+locale: en-US
+timeZone: Europe/Madrid
+
+wallpapers:
+  year:
+    scene: progress
+    params:
+      accent: "#ff9d5c"
+
+  calendar:
+    scene: calendar
+    data:
+      events:
+        value:
+          - { title: Dinner with Ana, start: "2027-01-08T21:00:00+01:00", color: "#ffb86b" }
+          - { title: Trip to Lisbon, start: "2027-01-22", end: "2027-01-26" }
+
+  homelab:
+    scene: homelab
+    data:
+      machines:
+        value:
+          - { id: server, kind: host, status: on }
+          - { id: web, status: on, memory: 2 }
+          - { id: nas, kind: vm, status: on, memory: 8, load: 0.4 }
+          - { id: dns, status: disk, memory: 0.5 }
+          - { id: backup, status: off, memory: 1 }

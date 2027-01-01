@@ -1,0 +1,14 @@
+device: iphone-17
+timeZone: Europe/Madrid
+
+edge:
+  url: https://edge.example
+  key: ${UNDERSKY_EDGE_KEY}
+  wallpaper: homelab
+
+wallpapers:
+  homelab:
+    scene: homelab
+    watch: 10s
+    data:
+      machines: { file: machines.json, maxAge: 1m }
