@@ -56,11 +56,15 @@ Put the `publish` key in the `.env` of the engine, as `UNDERSKY_EDGE_KEY`.
 - Pictures travel as JPEG at quality 98, about 0.6 MB each.
 - Changes in a row are grouped: one push every 30 seconds at most, always with the last picture. If it goes back to the one the phone already has, there is none.
 - On every heartbeat the edge server answers which pictures it has, and the engine sends what is missing. You can move it or empty its pictures without doing anything else.
-- If the shortcut does not ask for both pictures in two minutes, the phone is told once more.
+- If the shortcut does not ask for every picture in two minutes, the phone is told once more.
 - The engine stops its heartbeat when it can no longer read the data, and ten minutes after it stops being able to draw. Together with `maxAge`, this keeps an old picture from looking current.
 
-The "no contact" picture comes from scenes with `"offline": true`; of the built-in ones, `homelab`. With the others the last picture stays.
+The "no contact" picture comes from scenes with `"offline": true`; of the built-in ones, `homelab`. With the others the last picture stays. When you change `wallpaper` or its `variants`, the pictures that are no longer used are removed from the edge server.
 
 ## What to back up
 
-The `--state` folder. `keys.json`, `vapid.json` and `phone.json` are the relationship with your phone: if you lose them you have to register it again, and without `keys.json` the address changes too, so the web app and the shortcut have to be made again.
+The `--state` folder. Three files are the relationship with your phone:
+
+- Without `phone.json` you have to register the phone again, with `pair` and the code.
+- Without `vapid.json` you have to open the web app once, so it subscribes with the new key.
+- Without `keys.json` the address changes, so the web app and the shortcut have to be made again.

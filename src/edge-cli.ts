@@ -2,6 +2,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { VARIANTS } from "./devices.js";
 import { createPairing, Edge, edgeKeys } from "./edge.js";
 import { messageOf, UserError } from "./errors.js";
 import { version } from "./files.js";
@@ -20,6 +21,7 @@ const HELP = `undersky-edge <command>
   --host, --port       default: 127.0.0.1 and 8788
   --contact <address>  https: or mailto: address of yours, for the push service
   --absence <seconds>  silence that counts as being down; default: 90
+  --only <lock|home>   write the shortcut for one of the two pictures
   --version            print the version`;
 
 async function main(): Promise<void> {
@@ -27,7 +29,7 @@ async function main(): Promise<void> {
     allowPositionals: true,
     options: {
       state: { type: "string", default: "edge-state" }, base: { type: "string", default: "" }, host: { type: "string", default: "127.0.0.1" }, port: { type: "string", default: "8788" },
-      contact: { type: "string" }, absence: { type: "string", default: "90" }, version: { type: "boolean" }, help: { type: "boolean", short: "h" },
+      contact: { type: "string" }, absence: { type: "string", default: "90" }, only: { type: "string" }, version: { type: "boolean" }, help: { type: "boolean", short: "h" },
     },
   });
   if (values.version) return console.log(version());
@@ -37,7 +39,9 @@ async function main(): Promise<void> {
   if (command === "shortcut") {
     const [address, app, out = "undersky-unsigned.shortcut"] = rest;
     if (!address || !app) throw new UserError("give the address of the web app and its identifier; see docs/iphone.md");
-    const shortcut = buildShortcut(address, app);
+    const variants = VARIANTS.filter((variant) => values.only === undefined || values.only === variant);
+    if (!variants.length) throw new UserError("--only must be lock or home");
+    const shortcut = buildShortcut(address, app, variants);
     await writeFile(resolve(out), shortcut, { mode: 0o600 }).catch((error: NodeJS.ErrnoException) => {
       throw new UserError(`cannot write ${resolve(out)}: ${error.code}`);
     });

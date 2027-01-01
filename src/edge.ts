@@ -222,21 +222,24 @@ export class Edge {
 
   async #publish(body: Buffer): Promise<void> {
     const given = JSON.parse(body.toString("utf8")) as Record<string, unknown>;
-    const images = Object.entries(given).map(([picture, item]) => {
+    const entries = Object.entries(given);
+    if (!entries.length || entries.some(([picture]) => !PICTURES.includes(picture as Picture))) throw new UserError(entries.length ? "unknown picture" : "there are no pictures");
+    const images = entries.filter(([, item]) => item !== null).map(([picture, item]) => {
       const { image: text, source } = (item ?? {}) as Record<string, unknown>;
-      if (!PICTURES.includes(picture as Picture) || typeof text !== "string" || typeof source !== "string") throw new UserError("unknown picture");
+      if (typeof text !== "string" || typeof source !== "string") throw new UserError("unknown picture");
       const image = Buffer.from(text, "base64");
       if (image.length < 4 || image.readUInt16BE(0) !== 0xffd8) throw new UserError("pictures must be JPEG");
       return { picture: picture as Picture, image, source, file: `${picture}-${digest(image).digest("hex").slice(0, 16)}.jpg` };
     });
-    if (!images.length) throw new UserError("there are no pictures");
+    const held = <T>(before: Partial<Record<Picture, T>>, after: [Picture, T][]) =>
+      Object.fromEntries([...Object.entries(before).filter(([picture]) => given[picture] !== null), ...after]) as Partial<Record<Picture, T>>;
     let old: string[] = [];
     await this.#update(async (stored) => {
       await Promise.all(images.filter(({ picture, file }) => stored.files[picture] !== file).map(({ file, image }) => writeAtomic(join(this.#options.state, file), image)));
-      const files = { ...stored.files, ...Object.fromEntries(images.map(({ picture, file }) => [picture, file])) };
+      const files = held(stored.files, images.map(({ picture, file }) => [picture, file]));
       const kept = Object.values(files);
       old = Object.values(stored.files).filter((file) => !kept.includes(file));
-      return { ...stored, files, sources: { ...stored.sources, ...Object.fromEntries(images.map(({ picture, source }) => [picture, source])) } };
+      return { ...stored, files, sources: held(stored.sources, images.map(({ picture, source }) => [picture, source])) };
     });
     for (const file of old) setTimeout(() => void this.#discard(file), this.#options.leftoverMs).unref();
   }

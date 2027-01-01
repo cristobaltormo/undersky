@@ -31,7 +31,7 @@ Each entry in `data` comes from one place:
 
 - `as` says how to read a file or address: `json` (default), `text` or `ics`.
 - `maxAge`, only with `file`, rejects a file that has not been written for that long, like `1m`. Use it when another program writes the file, so old data is never shown as current.
-- `${NAME}` is replaced by an environment variable in `url`, `headers`, `edge.key` and `notify`. Keep keys in `.env` and not in the config.
+- `${NAME}` is replaced by an environment variable in `url`, `headers`, `edge.url`, `edge.key` and `notify`. Keep keys in `.env` and not in the config.
 - With `headers`, redirects are not followed, so a key never reaches another site.
 - Answers over 5 MB, or slower than 10 seconds, are rejected and the last good picture stays.
 

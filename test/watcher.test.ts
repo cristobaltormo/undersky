@@ -122,7 +122,7 @@ test("the edge gets the picture first, the one without contact after, and no bea
     publish: async (_, images) => {
       if (broken) throw new Error("edge is down");
       published.push(Object.keys(images));
-      for (const [picture, { source }] of Object.entries(images)) held = { ...held, [picture]: source };
+      for (const [picture, item] of Object.entries(images)) held = { ...held, [picture]: item!.source };
       return held;
     },
   });
@@ -142,4 +142,33 @@ test("the edge gets the picture first, the one without contact after, and no bea
   await utimes(file, old, old);
   await watcher.check("one");
   assert.equal(watcher.blind, true);
+});
+
+test("the edge drops what another wallpaper left and its failures do not stop the notice", async (t) => {
+  const directory = await temporary(t);
+  await writeScene(join(directory, "scene"), "export default (stage) => { stage.style.background = 'red' }");
+  const config = parseConfig({
+    device: SMALL, notify: { url: "http://127.0.0.1:1/x" }, edge: { url: "http://127.0.0.1:1", key: "k", wallpaper: "one" },
+    wallpapers: { one: { scene: "./scene", variants: ["lock"] } },
+  }, directory, {});
+  const sent: string[] = [];
+  const lines: string[] = [];
+  let broken = true;
+  let held: Record<string, string> = { lock: "old", home: "old", "lock-offline": "old", "home-offline": "old" };
+  const watcher = new Watcher(new Engine(config, rendererFor(t)), (line) => lines.push(line), async (_, name) => void sent.push(name), {
+    beat: async () => held,
+    publish: async (_, images) => {
+      if (broken) throw new Error("edge is down");
+      held = Object.fromEntries([...Object.entries(held).filter(([picture]) => !(picture in images)), ...Object.entries(images).flatMap(([picture, item]) => (item ? [[picture, item.source]] : []))]) as Record<string, string>;
+      return held;
+    },
+  });
+  await watcher.check("one");
+  assert.ok(lines.some((line) => line.includes("edge is down")));
+  assert.deepEqual(sent, ["one"]);
+  broken = false;
+  await watcher.check("one");
+  assert.deepEqual(Object.keys(held), ["lock"]);
+  assert.notEqual(held.lock, "old");
+  assert.deepEqual(sent, ["one"]);
 });

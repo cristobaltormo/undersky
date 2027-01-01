@@ -9,7 +9,7 @@ export interface EdgeTarget {
 }
 
 export type Held = Partial<Record<Picture, string>>;
-export type Images = Partial<Record<Picture, { image: Buffer; source: string }>>;
+export type Images = Partial<Record<Picture, { image: Buffer; source: string } | null>>;
 
 async function post(target: EdgeTarget, path: string, body: string | undefined, timeoutMs: number): Promise<Held> {
   let response: Response;
@@ -28,9 +28,10 @@ async function post(target: EdgeTarget, path: string, body: string | undefined, 
 export const beat = (target: EdgeTarget) => post(target, "beat", undefined, 8000);
 
 export async function publish(target: EdgeTarget, images: Images): Promise<Held> {
-  const entries = await Promise.all(Object.entries(images).map(async ([picture, { image, source }]) => {
-    const light = await sharp(image).jpeg({ quality: 98, chromaSubsampling: "4:4:4", mozjpeg: true }).toBuffer();
-    return [picture, { image: light.toString("base64"), source }] as const;
+  const entries = await Promise.all(Object.entries(images).map(async ([picture, item]) => {
+    if (!item) return [picture, null] as const;
+    const light = await sharp(item.image).jpeg({ quality: 98, chromaSubsampling: "4:4:4", mozjpeg: true }).toBuffer();
+    return [picture, { image: light.toString("base64"), source: item.source }] as const;
   }));
   return post(target, "publish", JSON.stringify(Object.fromEntries(entries)), 60_000);
 }

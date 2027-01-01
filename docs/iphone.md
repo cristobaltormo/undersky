@@ -38,9 +38,11 @@ npx undersky-edge shortcut https://edge.example/<view>/ <displayIdentifier>
 shortcuts sign --mode people-who-know-me --input undersky-unsigned.shortcut --output Undersky.shortcut
 ```
 
+If the wallpaper has only one of the two pictures in `variants`, add `--only lock` or `--only home` to the first command, or the shortcut stops at the one that does not exist.
+
 The first command works anywhere. The second needs a Mac with the same Apple Account as the iPhone. That mode signs on your Mac; `anyone` sends the file to Apple.
 
-**4. Put it on the iPhone.** Send it with AirDrop and add it. In both **Set Wallpaper Photo** actions, choose your wallpaper. In the automation of the shortcut, turn on **Enabled**: it arrives turned off.
+**4. Put it on the iPhone.** Send it with AirDrop and add it. In each **Set Wallpaper Photo** action, choose your wallpaper. In the automation of the shortcut, turn on **Enabled**: it arrives turned off.
 
 **5. Run it once by hand.** iOS asks for permission to connect to your server. Until you accept, the shortcut stops there without saying anything.
 

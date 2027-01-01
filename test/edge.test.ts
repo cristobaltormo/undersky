@@ -148,6 +148,21 @@ test("a picture that comes back is not deleted and the engine learns what is mis
   assert.deepEqual(await (await post("beat")).json(), { lock: "a" });
 });
 
+test("pictures that are no longer used are removed", async (t) => {
+  const { clock, edge, post, view, folder } = await setup(t, { leftoverMs: 20 });
+  await post("publish", { lock: jpeg("a"), home: jpeg("a"), "lock-offline": jpeg("dark"), "home-offline": jpeg("dark home") });
+  const answer = await post("publish", { lock: jpeg("b"), home: null, "lock-offline": null, "home-offline": null });
+  assert.deepEqual(await answer.json(), { lock: "b" });
+  assert.equal((await view("home")).status, 503);
+  clock.now += 100_000;
+  await edge.tick();
+  assert.equal(edge.away, true);
+  assert.match(await (await view("lock")).text(), /b$/);
+  await new Promise((done) => setTimeout(done, 150));
+  assert.equal((await readdir(folder)).filter((file) => file.endsWith(".jpg")).length, 1);
+  assert.equal((await post("publish", { "../x": null })).status, 400);
+});
+
 test("the phone is told once more if it did not ask for both pictures", async (t) => {
   const { clock, edge, post, pair, sent, view } = await setup(t);
   await pair();

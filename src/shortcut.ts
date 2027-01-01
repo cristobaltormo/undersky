@@ -1,5 +1,5 @@
 import { UserError } from "./errors.js";
-import { VARIANTS } from "./devices.js";
+import { type Variant, VARIANTS } from "./devices.js";
 
 type Value = string | number | boolean | Value[] | { [key: string]: Value };
 
@@ -19,7 +19,7 @@ const IDS = {
   home: ["33333333-3F13-440F-8E56-7BC698D32DC3", "44444444-3F13-440F-8E56-7BC698D32DC4"],
 } as const;
 
-export function buildShortcut(address: string, app: string): string {
+export function buildShortcut(address: string, app: string, variants: readonly Variant[] = VARIANTS): string {
   const url = URL.canParse(address) ? new URL(address) : undefined;
   if (url?.protocol !== "https:" || url.username || url.password || url.search || url.hash || !/\/[A-Za-z0-9_-]{20,}\/?$/.test(url.pathname)) {
     throw new UserError("the address must be the one of your web app, like https://edge.example/<view key>/");
@@ -27,7 +27,7 @@ export function buildShortcut(address: string, app: string): string {
   const id = app.replace(/^com\.apple\.WebKit\.PushBundle\./, "").replaceAll("-", "").toUpperCase();
   if (!/^[0-9A-F]{32}$/.test(id)) throw new UserError("the web app identifier must have 32 letters and numbers, as displayIdentifier shows it");
   const base = url.href.replace(/\/$/, "");
-  const actions = VARIANTS.flatMap((variant): Value[] => {
+  const actions = variants.flatMap((variant): Value[] => {
     const [download, set] = IDS[variant];
     return [
       { WFWorkflowActionIdentifier: "is.workflow.actions.downloadurl", WFWorkflowActionParameters: { UUID: download, WFURL: `${base}/${variant}` } },

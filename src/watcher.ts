@@ -5,7 +5,7 @@ import { type Notify, resolveWallpaper } from "./config.js";
 import type { Engine, Published } from "./engine.js";
 import type { EdgeTarget } from "./publisher.js";
 import { messageOf, UserError } from "./errors.js";
-import type { Variant } from "./devices.js";
+import { type Picture, PICTURES, type Variant } from "./devices.js";
 import { readIfExists, writeAtomic } from "./files.js";
 import { beat, type Held, type Images, publish } from "./publisher.js";
 import { DataError } from "./source.js";
@@ -138,7 +138,17 @@ export class Watcher {
       this.#brokenSince = undefined;
     }
     if (changed) this.log(`${name}: redrawn`);
-    if (watched && edge) await this.#deliver(edge, name, published);
+    let retry: number | null = null;
+    if (watched && edge) {
+      await this.#deliver(edge, name, published).catch((error: unknown) => {
+        this.log(`${name}: ${messageOf(error)}`);
+        retry = RETRY_MS;
+      });
+    }
+    return (await this.#notify(name, published)) ?? retry;
+  }
+
+  async #notify(name: string, published: Published): Promise<number | null> {
     const { notify } = this.engine.config;
     if (!notify) return null;
     const path = join(this.engine.directory(name), "announced");
@@ -165,10 +175,12 @@ export class Watcher {
   }
 
   async #deliver(edge: EdgeTarget, name: string, published: Published): Promise<void> {
-    this.#held ??= await this.outlet.beat(edge);
-    const wanted = (Object.entries(published.files) as [Variant, string][]).filter(([variant, file]) => this.#held?.[variant] !== file);
-    if (wanted.length) {
-      const images: Images = {};
+    const held = (this.#held ??= await this.outlet.beat(edge));
+    const variants = Object.keys(published.files) as Variant[];
+    const wanted = variants.map((variant) => [variant, published.files[variant]!] as const).filter(([variant, file]) => held[variant] !== file);
+    const unused = PICTURES.filter((picture) => held[picture] !== undefined && !variants.some((variant) => picture === variant || picture === `${variant}-offline`));
+    if (wanted.length || unused.length) {
+      const images: Images = Object.fromEntries(unused.map((picture) => [picture, null]));
       for (const [variant, source] of wanted) {
         const image = await this.engine.image(name, published, variant);
         if (image) images[variant] = { image, source };
@@ -176,10 +188,17 @@ export class Watcher {
       this.#held = await this.outlet.publish(edge, images);
       this.log(`${name}: delivered`);
     }
-    if (this.#again.has(name) || Object.keys(published.files).every((variant) => this.#held?.[`${variant as Variant}-offline`] === published.key)) return;
-    const offline = Object.entries(await this.engine.offline(name)).map(([picture, image]) => [picture, { image, source: published.key }]);
-    if (!offline.length) return;
-    this.#held = await this.outlet.publish(edge, Object.fromEntries(offline) as Images);
-    this.log(`${name}: offline delivered`);
+    if (this.#again.has(name) || variants.every((variant) => this.#held?.[`${variant}-offline`] === published.key)) return;
+    const drawn = await this.engine.offline(name);
+    const offline: Images = {};
+    for (const variant of variants) {
+      const picture: Picture = `${variant}-offline`;
+      const image = drawn[picture];
+      if (image) offline[picture] = { image, source: published.key };
+      else if (this.#held?.[picture] !== undefined) offline[picture] = null;
+    }
+    if (!Object.keys(offline).length) return;
+    this.#held = await this.outlet.publish(edge, offline);
+    this.log(`${name}: offline ${Object.keys(drawn).length ? "delivered" : "withdrawn"}`);
   }
 }

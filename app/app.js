@@ -12,8 +12,13 @@ function bytes(text) {
 async function subscribe(proof) {
   const registration = await navigator.serviceWorker.ready;
   const key = bytes(await (await fetch("key")).text());
-  const subscription = (await registration.pushManager.getSubscription())
-    ?? (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }));
+  let subscription = await registration.pushManager.getSubscription();
+  const used = subscription?.options?.applicationServerKey;
+  if (used && String(new Uint8Array(used)) !== String(key)) {
+    await subscription.unsubscribe();
+    subscription = null;
+  }
+  subscription ??= await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   const answer = await fetch("subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...proof, subscription }) });
   if (!answer.ok) throw new Error((await answer.text()).trim());
   localStorage.setItem(STORE, (await answer.json()).device);
