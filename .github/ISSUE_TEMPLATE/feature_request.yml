@@ -1,0 +1,15 @@
+name: Idea or scene
+description: Suggest an improvement or a new scene
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you would like to see on your iPhone, or what is hard today
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: The data it needs, and where it would come from
