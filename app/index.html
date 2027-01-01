@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Undersky</title>
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Undersky</h1>
+    <p id="status">Starting</p>
+    <form id="pair" hidden>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="Code" required>
+      <button>Connect</button>
+    </form>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
