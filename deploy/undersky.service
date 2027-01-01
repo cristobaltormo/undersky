@@ -1,0 +1,22 @@
+[Unit]
+Description=Undersky, draws the wallpapers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=undersky
+WorkingDirectory=/opt/undersky
+EnvironmentFile=/opt/undersky/.env
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/undersky/browsers
+ExecStart=/usr/bin/node dist/src/cli.js serve --port 8787
+Restart=always
+RestartSec=5
+Nice=10
+MemoryMax=2G
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ReadWritePaths=/opt/undersky/output
+
+[Install]
+WantedBy=multi-user.target
