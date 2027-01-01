@@ -99,7 +99,7 @@ On one iPhone 17 with iOS 27.3.1, between December 31, 2026 and January 1, 2027:
 | Web app, locked, on Wi-Fi and on mobile data | Works. The first picture is requested 1 to 2 s after the push, the second within 6 s. Pushes sent seconds apart take longer |
 | Notifications hidden as in step 6 | Works, and none is left behind |
 | Switching to the picture without contact and back | Works |
-| A shortcut written by `undersky-edge shortcut` | Built from the one in use and signed correctly on macOS 27.3.1. Choosing the wallpaper after importing it (step 4) has not been tried on a phone yet |
+| A shortcut written by `undersky-edge shortcut` | Works: signed on macOS 27.3.1, imported, wallpaper chosen as in step 4, and it ran by itself on the next two changes, 1 s after the push |
 | Reading the identifier over a cable | The same tool was used over Wi-Fi; the command above has not been tried over a cable |
 | Moments of the day, and push apps | Not tested over days of use |
 | The Live Photo as a moving wallpaper | macOS accepts it as valid; not tried on a phone |
